@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>광교차량기지 3D 지도 · 위험지점 찾기</title>
+  <link rel="stylesheet" href="app/style.css" />
+  <script type="importmap">{ "imports": { "three": "./app/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+  <!-- 비밀번호 화면 -->
+  <div id="gate" class="gate" hidden>
+    <form id="gate-form" class="gate-card" autocomplete="off">
+      <p class="gate-badge">시연용</p>
+      <h1>광교차량기지 3D 지도</h1>
+      <p class="gate-sub">위험지점 찾기 (Safety Map)</p>
+      <label for="pw">비밀번호</label>
+      <input id="pw" type="password" inputmode="text" autofocus required />
+      <p id="gate-err" class="gate-err" hidden>비밀번호가 맞지 않아요.</p>
+      <button type="submit">들어가기</button>
+    </form>
+  </div>
+
+  <!-- 지도 화면 -->
+  <div id="app" class="app" hidden>
+    <div id="map" class="map"><div id="labels" class="labels"></div></div>
+
+    <header class="topbar">
+      <div class="title">
+        <b id="t-title">광교차량기지 3D 지도</b>
+        <span id="t-sub">위험지점 찾기 · 시연</span>
+      </div>
+      <div class="chips">
+        <a class="chip" href="./">← 실사 3D</a>
+        <button id="chip-haz" class="chip on" type="button" aria-pressed="true">🦺 위험지점</button>
+        <button id="chip-cat" class="chip on" type="button" aria-pressed="true">🛤️ 전차선</button>
+        <button id="btn-all" class="chip" type="button">전체 보기</button>
+        <button id="btn-top" class="chip" type="button">위에서 보기</button>
+        <button id="btn-list" class="chip m-only" type="button">📋 목록</button>
+        <button id="btn-out" class="chip quiet" type="button">나가기</button>
+      </div>
+    </header>
+
+    <div id="floorbar" class="floorbar" hidden></div>
+
+    <aside id="panel" class="panel">
+      <nav class="tabs">
+        <button id="tab-haz" class="tab on" type="button">🦺 위험지점 찾기</button>
+        <button id="tab-bld" class="tab" type="button">🏢 건물</button>
+        <button id="sheet-close" class="tab-close m-only" type="button" aria-label="지도만 보기">✕</button>
+      </nav>
+      <div id="panel-body" class="panel-body"></div>
+    </aside>
+
+    <div id="loading" class="loading">지도를 불러오는 중…</div>
+  </div>
+
+  <script type="module" src="app/main.js"></script>
+</body>
+</html>

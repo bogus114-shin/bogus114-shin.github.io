@@ -4,7 +4,7 @@
 
 ## 꼭 지킬 것
 1. **한국어로.** 화면 글자, 코드 주석, 커밋 메시지를 모두 한국어로 씁니다.
-2. **빌드 없는 정적 사이트.** `index.html` + `app/*.js`(ES 모듈) + `data/*.json` 이 전부입니다. npm·번들러·프레임워크를 들이지 말고, 패키지 설치 파일(package.json 등)도 만들지 않습니다.
+2. **빌드 없는 정적 사이트.** `index.html`(실사 3D 첫 화면) · `map.html`(도면 지도 + 상세) + `app/*.js`(ES 모듈) + `data/*.json` 이 전부입니다. npm·번들러·프레임워크를 들이지 말고, 패키지 설치 파일(package.json 등)도 만들지 않습니다.
 3. **외부 주소를 쓰지 않음.** CDN 스크립트·웹 글꼴·외부 이미지를 넣지 않습니다. three.js 는 `app/vendor/` 에 있는 것(0.160)을 `import * as THREE from "three"` 로 씁니다.
 4. **PC 화면 기준, 휴대폰은 간단히.** 가로 820px 이하에서는 처음엔 지도만 화면 가득, 핀을 누르면 위 지도 · 아래 상세창(`app/style.css` 맨 아래 「휴대폰 화면」, `app/main.js` `setSheet()`). 휴대폰에서도 핀을 누르면 상세가 보이는지 확인합니다.
 5. **도면 자료는 사내용.** `data/` 의 도면 좌표를 외부 서비스에 올리거나, 공개 저장소로 바꾸지 않습니다.
@@ -16,9 +16,10 @@
 | 바꾸고 싶은 것 | 파일 | 위치 |
 | --- | --- | --- |
 | 비밀번호 | `app/config.js` | `passwordSha256` — 새 비밀번호의 SHA-256 값(소문자 16진수 64자)으로 바꿈. 원문은 사람에게만 알림 |
-| 사이트 제목·부제 | `app/config.js` | `title`, `subtitle` (브라우저 탭 제목은 `index.html` 의 `<title>`) |
-| 비밀번호 화면 글자 | `index.html` | `<!-- 비밀번호 화면 -->` 아래 |
-| 위 단추(위험지점·전차선·전체 보기 …) | `index.html` `.chips` / 동작은 `app/main.js` 「── 위 단추 ──」 | |
+| 사이트 제목·부제 | `app/config.js` | `title`, `subtitle` (브라우저 탭 제목은 `map.html` · `index.html` 의 `<title>`) |
+| 비밀번호 화면 글자 | `map.html` | `<!-- 비밀번호 화면 -->` 아래 |
+| 위 단추(위험지점·전차선·전체 보기 …) | `map.html` `.chips` / 동작은 `app/main.js` 「── 위 단추 ──」 | |
+| **실사 3D 첫 화면**(항공사진 조감도 · 위험지점 핀) | `index.html` · `app/photo.js` · `app/photo.css` · `data/aerial.jpg` | 핀이 어긋나면 `photo.js` 맨 위 `CTRL`(도면 좌표 ↔ 사진 픽셀 기준점)을 고치고 주소 끝 `?debug=1` 로 도면 건물선을 겹쳐 확인. 핀을 누르면 `map.html?h=번호` |
 | 색·크기·글자 크기 | `app/style.css` | `:root` 의 색 값, 왼쪽 창 너비 `--panel-w` |
 | 건물 색(종류별) | `app/main.js` 맨 위 | `KIND_COLOR`, `KIND_LABEL` |
 | 위험 등급 이름·색 | `app/main.js` 맨 위 | `SEV` (high 🟥즉시개선 · mid 🟨주의관리 · low 🟦환경개선) |

@@ -47,6 +47,7 @@ button { font: inherit; cursor: pointer; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; pointer-events: auto; }
 .chip { border: 1px solid #cbd5e1; background: rgba(255, 255, 255, .95); border-radius: 99px; padding: 6px 12px; font-size: 13px; font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); white-space: nowrap; }
 .chip.on { background: #0f172a; border-color: #0f172a; color: #fff; }
+a.chip { color: var(--ink); text-decoration: none; }
 .chip.quiet { color: var(--quiet); font-weight: 500; }
 .floorbar { position: absolute; left: calc(var(--panel-w) + 8px); top: 110px; display: flex; flex-direction: column; gap: 4px; }
 .floorbar button { min-width: 52px; padding: 6px 8px; border-radius: 8px; border: 1px solid #cbd5e1; background: rgba(255, 255, 255, .95); font-size: 12px; font-weight: 700; }

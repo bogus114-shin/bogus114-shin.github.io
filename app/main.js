@@ -818,6 +818,8 @@ async function start() {
   $("loading").hidden = true;
   window.__safemap = { S, pickHaz, showFloor, selectBuilding }; // 화면 검사용
   // 현장에 붙인 QR (주소 끝 ?h=번호) 로 들어오면 그 위험지점을 바로 엶
-  const qNo = Number(new URLSearchParams(location.search).get("h"));
+  const q = new URLSearchParams(location.search);
+  const qNo = Number(q.get("h"));
   if (qNo && hazards.some((h) => h.no === qNo)) pickHaz(qNo);
+  else if (q.has("list")) setSheet(true); // 실사 3D 화면의 「📋 목록」 → 휴대폰에서 목록을 바로 엶
 }

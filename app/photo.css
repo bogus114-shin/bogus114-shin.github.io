@@ -1,0 +1,49 @@
+/* 실사 3D 첫 화면 (index.html) — 휴대폰 · PC 모두 화면 가득 */
+:root {
+  --panel: rgba(15, 23, 42, .86);
+  --line: rgba(148, 163, 184, .3);
+  --text: #f8fafc;
+  --sub: #cbd5e1;
+  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--text);
+  word-break: keep-all;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1120; }
+button, a { font: inherit; }
+[hidden] { display: none !important; }
+
+.view { position: fixed; inset: 0; }
+.view canvas { display: block; touch-action: none; }
+
+/* 위험지점 핀 (HTML 을 3D 자리에 붙임 · 아래 꼭짓점이 그 자리) */
+.pins { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.hz { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; pointer-events: auto; cursor: pointer; border: 0; background: none; padding: 0; color: inherit; visibility: hidden; }
+.hz .dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; display: grid; place-items: center; font-weight: 900; font-size: 15px; box-shadow: 0 3px 10px rgba(0, 0, 0, .55); }
+.hz .no { margin-top: -6px; background: #0f172a; color: #fff; font-size: 10px; font-weight: 800; padding: 0 5px; border-radius: 99px; line-height: 15px; border: 1px solid rgba(255, 255, 255, .5); }
+.hz .stem { width: 2px; height: 16px; background: rgba(255, 255, 255, .85); }
+.hz .foot { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+
+/* 위 · 제목과 단추 */
+.top { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 10; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
+.badge { pointer-events: auto; background: var(--panel); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.badge h1 { margin: 2px 0 0; font-size: 16px; }
+.pills { display: flex; gap: 5px; }
+.pill { font-size: 11px; font-weight: 800; padding: 1px 8px; border-radius: 99px; }
+.pill.red { background: #dc2626; }
+.pill.blue { background: rgba(37, 99, 235, .45); color: #bfdbfe; }
+.hint { margin: 2px 0 0; font-size: 12px; color: var(--sub); }
+.actions { pointer-events: auto; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.btn { background: var(--panel); backdrop-filter: blur(8px); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+
+/* 등급 색 안내 */
+.legend { position: fixed; left: 10px; bottom: 66px; z-index: 10; display: flex; flex-wrap: wrap; gap: 4px; max-width: calc(100vw - 20px); }
+.legend span { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1px solid #fff; }
+
+/* 아래 · 시점 단추 */
+.cams { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 10; display: flex; gap: 4px; background: var(--panel); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 14px; padding: 5px; max-width: calc(100vw - 20px); }
+.cam { background: none; border: 0; color: var(--sub); border-radius: 9px; padding: 7px 10px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.cam.on { background: #dc2626; color: #fff; }
+
+.loading { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: #0b1120; color: var(--sub); }
