@@ -1,0 +1,137 @@
+/* 광교차량기지 3D 지도 · 위험지점 찾기 (시연, PC 화면 전용) — 왼쪽 상세창 + 오른쪽 지도 */
+:root {
+  --ink: #0f172a;
+  --quiet: #64748b;
+  --line: #e2e8f0;
+  --bg: #f8fafc;
+  --red: #b91c1c;
+  --panel-w: 380px;
+  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--ink);
+  word-break: keep-all;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; min-width: 1024px; background: #e2e8f0; overflow: hidden; }
+button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* 비밀번호 화면 */
+.gate { position: fixed; inset: 0; display: grid; place-items: center; background: #e2e8f0; padding: 16px; }
+.gate-card { width: 100%; max-width: 360px; background: #fff; border-radius: 16px; padding: 28px 24px; box-shadow: 0 8px 30px rgba(15, 23, 42, .12); display: grid; gap: 8px; }
+.gate-card h1 { margin: 0; font-size: 22px; }
+.gate-badge { margin: 0; justify-self: start; font-size: 12px; font-weight: 700; color: var(--red); background: #fee2e2; padding: 2px 8px; border-radius: 99px; }
+.gate-sub { margin: 0 0 12px; color: var(--quiet); font-size: 14px; }
+.gate-card label { font-size: 13px; font-weight: 600; }
+.gate-card input { font-size: 16px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; }
+.gate-card button { margin-top: 8px; padding: 12px; border: 0; border-radius: 10px; background: var(--red); color: #fff; font-weight: 700; font-size: 16px; }
+.gate-err { margin: 0; color: var(--red); font-size: 13px; }
+
+/* 지도 */
+.app { position: fixed; inset: 0; }
+.map { position: absolute; top: 0; right: 0; bottom: 0; left: var(--panel-w); }
+.map canvas { display: block; touch-action: none; }
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lbl { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 99px; visibility: hidden; }
+.lbl.bld { background: rgba(255, 255, 255, .92); border: 1px solid #cbd5e1; font-weight: 600; pointer-events: auto; }
+.lbl.bld.sel { background: #ef4444; border-color: #ef4444; color: #fff; }
+.lbl.room { color: #334155; background: rgba(255, 255, 255, .8); border-radius: 4px; padding: 0 3px; }
+.lbl.track { color: #fff; font-weight: 700; border-radius: 4px; padding: 0 4px; opacity: .9; }
+.pin { position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; border: 2px solid; font-weight: 900; font-size: 12px; display: grid; place-items: center; pointer-events: auto; visibility: hidden; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); padding: 0; }
+.pin.sel { width: 34px; height: 34px; font-size: 15px; box-shadow: 0 0 0 5px rgba(15, 23, 42, .25); z-index: 2; }
+
+/* 위 막대 */
+.topbar { position: absolute; top: 8px; left: calc(var(--panel-w) + 8px); right: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; pointer-events: none; }
+.title { pointer-events: auto; background: rgba(255, 255, 255, .95); border-radius: 12px; padding: 6px 12px; box-shadow: 0 1px 4px rgba(0, 0, 0, .1); display: grid; }
+.title b { font-size: 15px; }
+.title span { font-size: 11px; color: var(--quiet); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; pointer-events: auto; }
+.chip { border: 1px solid #cbd5e1; background: rgba(255, 255, 255, .95); border-radius: 99px; padding: 6px 12px; font-size: 13px; font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); white-space: nowrap; }
+.chip.on { background: #0f172a; border-color: #0f172a; color: #fff; }
+.chip.quiet { color: var(--quiet); font-weight: 500; }
+.floorbar { position: absolute; left: calc(var(--panel-w) + 8px); top: 110px; display: flex; flex-direction: column; gap: 4px; }
+.floorbar button { min-width: 52px; padding: 6px 8px; border-radius: 8px; border: 1px solid #cbd5e1; background: rgba(255, 255, 255, .95); font-size: 12px; font-weight: 700; }
+.floorbar button.on { background: #0f172a; color: #fff; border-color: #0f172a; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; background: #e2e8f0; color: var(--quiet); }
+
+/* 상세창 */
+.panel { position: absolute; top: 0; left: 0; bottom: 0; width: var(--panel-w); background: #fff; border-right: 1px solid var(--line); display: flex; flex-direction: column; z-index: 5; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); }
+.tab { flex: 1; padding: 12px 8px; border: 0; background: none; font-size: 14px; font-weight: 600; color: var(--quiet); border-bottom: 3px solid transparent; }
+.tab.on { color: var(--ink); border-bottom-color: var(--red); }
+.panel-body { flex: 1; overflow-y: auto; padding: 12px; display: grid; gap: 10px; align-content: start; }
+.panel-body h2 { margin: 0; font-size: 17px; }
+.panel-body p { margin: 0; }
+.muted { color: var(--quiet); font-size: 12px; }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.summary button { border: 2px solid transparent; border-radius: 10px; padding: 6px 4px; text-align: center; font-size: 11px; font-weight: 600; }
+.summary button b { display: block; font-size: 18px; }
+.summary button.on { border-color: currentColor; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters button { border: 1px solid #cbd5e1; background: #fff; border-radius: 99px; padding: 4px 10px; font-size: 12px; }
+.filters button.on { background: #0f172a; color: #fff; border-color: #0f172a; }
+.item { display: grid; grid-template-columns: 56px 1fr; gap: 10px; text-align: left; background: #fff; border: 1px solid var(--line); border-left: 4px solid; border-radius: 10px; padding: 8px; }
+.item img, .item .noimg { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; background: #f1f5f9; display: grid; place-items: center; font-size: 20px; }
+.item .t { font-size: 13px; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.badges { display: flex; gap: 4px; flex-wrap: wrap; font-size: 11px; }
+.badge { padding: 1px 6px; border-radius: 99px; background: #f1f5f9; color: #334155; font-weight: 600; }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
+.back { justify-self: start; border: 0; background: none; color: var(--quiet); padding: 0; font-size: 13px; }
+.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.photos figure { margin: 0; }
+.photos img { width: 100%; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.photos figcaption { font-size: 11px; color: var(--quiet); text-align: center; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; font-size: 11px; text-align: center; }
+.steps span { padding: 5px 2px; border-radius: 6px; background: #f1f5f9; color: #94a3b8; font-weight: 600; }
+.steps span.done { background: #334155; color: #fff; }
+.steps span.cur { background: var(--red); color: #fff; }
+.history { display: grid; gap: 8px; border-left: 2px solid var(--line); padding-left: 10px; font-size: 13px; }
+.history .when { font-size: 11px; color: var(--quiet); }
+.btn { border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; padding: 8px 10px; font-size: 13px; font-weight: 600; }
+.btn.dark { background: #0f172a; color: #fff; border-color: #0f172a; }
+.floors { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* 위험지점 등록 */
+.map.picking canvas { cursor: crosshair; }
+.map.picking .labels * { pointer-events: none !important; }
+.pin.draft { background: #fff; border: 2px dashed var(--red); color: var(--red); z-index: 3; }
+.badge.draft { background: #fef3c7; color: #92400e; }
+.warn { color: var(--red); font-size: 12px; background: #fef2f2; border-radius: 8px; padding: 6px 8px; }
+.form { display: grid; gap: 10px; }
+.form label, .form .lab { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: #334155; margin: 0; }
+.form input, .form select, .form textarea, .card textarea { font: inherit; font-size: 13px; padding: 7px 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; width: 100%; }
+.form textarea, .card textarea { resize: vertical; }
+.req { color: var(--red); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.checks { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.form .check { display: flex; align-items: center; gap: 4px; font-weight: 500; font-size: 12px; }
+.form .check input { width: auto; margin: 0; }
+.pickbox { display: grid; gap: 6px; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 8px; font-size: 13px; }
+.howto { margin: 0; padding-left: 18px; font-size: 13px; display: grid; gap: 4px; }
+details.card summary { cursor: pointer; }
+
+.m-only { display: none; } /* 휴대폰에서만 보이는 단추 (목록 · ✕) */
+
+/* 휴대폰 화면 (QR 로 들어올 때) */
+@media (max-width: 820px) {
+  /* 처음엔 지도만 화면 가득 · 핀을 누르면(body.sheet) 위 지도 · 아래 상세창 */
+  :root { --map-h: 100dvh; }
+  body.sheet { --map-h: 40dvh; }
+  html, body { min-width: 0; }
+  .map { left: 0; right: 0; top: 0; bottom: auto; height: var(--map-h); }
+  .panel { display: none; top: var(--map-h); left: 0; right: 0; width: auto; border-right: 0; border-top: 1px solid var(--line); box-shadow: 0 -4px 12px rgba(15, 23, 42, .12); }
+  body.sheet .panel { display: flex; }
+  .m-only { display: inline-block; }
+  .tab-close { flex: 0 0 48px; border: 0; background: none; font-size: 20px; color: var(--quiet); }
+  .panel-body { font-size: 15px; }
+  .panel-body h2 { font-size: 19px; }
+  .muted { font-size: 13px; }
+  .topbar { left: 6px; right: 6px; top: 6px; gap: 4px; }
+  .title { display: none; }
+  .chips { gap: 4px; }
+  .chip { padding: 5px 9px; font-size: 12px; }
+  .floorbar { left: 6px; top: 76px; }
+  .floorbar button { min-width: 44px; padding: 5px 6px; font-size: 11px; }
+  .pin { width: 28px; height: 28px; } /* 손가락으로 누르기 쉽게 */
+  .tab { padding: 10px 8px; }
+  .gate-card input, .form input, .form select, .form textarea { font-size: 16px; } /* 아이폰에서 칸을 누를 때 저절로 확대되는 것 막기 */
+}

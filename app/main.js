@@ -217,8 +217,13 @@ async function start() {
     const c = new THREE.Vector3((Math.min(...xs) + Math.max(...xs)) / 2, 0, (Math.min(...zs) + Math.max(...zs)) / 2);
     const wide = Math.max(...xs) - Math.min(...xs), deep = Math.max(...zs) - Math.min(...zs);
     const vf = (cam.fov * Math.PI) / 360, hf = Math.atan(Math.tan(vf) * cam.aspect);
-    const d = Math.max(wide / 2 / Math.tan(hf), deep / 2 / Math.tan(vf)) * 1.12;
-    const toP = kind === "top" ? c.clone().add(new THREE.Vector3(0, d, 0.01)) : c.clone().add(new THREE.Vector3(0, d * 0.72, d * 0.7));
+    // 휴대폰 세로 화면: 동서로 긴 기지를 세로로 돌려 크게 (서쪽에서 동쪽을 바라봄)
+    const tall = cam.aspect < 0.8;
+    const d = (tall ? Math.max(deep / 2 / Math.tan(hf), (wide / 2 / Math.tan(vf)) * 0.8) : Math.max(wide / 2 / Math.tan(hf), deep / 2 / Math.tan(vf))) * 1.12;
+    const toP =
+      kind === "top"
+        ? c.clone().add(tall ? new THREE.Vector3(-0.01, d, 0) : new THREE.Vector3(0, d, 0.01))
+        : c.clone().add(tall ? new THREE.Vector3(-d * 0.7, d * 0.72, 0) : new THREE.Vector3(0, d * 0.72, d * 0.7));
     if (!dur) {
       ctl.target.copy(c);
       cam.position.copy(toP);
@@ -444,6 +449,7 @@ async function start() {
   async function pickHaz(no) {
     const h = hazards.find((x) => x.no === no);
     if (!h) return;
+    setSheet(true); // 휴대폰: 지도 아래에 상세창을 엶
     S.form = null;
     setPicking(false);
     S.hazSel = no;
@@ -750,6 +756,20 @@ async function start() {
   }
   $("tab-haz").addEventListener("click", () => ((S.tab = "haz"), renderPanel()));
   $("tab-bld").addEventListener("click", () => ((S.tab = "bld"), renderPanel()));
+
+  // ── 휴대폰: 처음엔 지도만, 핀을 누르면 지도 · 상세창 분할 ──
+  // (PC 화면에서는 class 만 바뀌고 모양은 그대로)
+  function setSheet(on) {
+    document.body.classList.toggle("sheet", on);
+  }
+  $("sheet-close").addEventListener("click", () => setSheet(false));
+  $("btn-list").addEventListener("click", () => {
+    S.tab = "haz";
+    S.hazSel = null;
+    setSheet(true);
+    rebuildLabels();
+    renderPanel();
+  });
 
   // ── 위 단추 ──
   const toggle = (id, key, after) =>
