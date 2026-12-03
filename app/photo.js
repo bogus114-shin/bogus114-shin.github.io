@@ -304,7 +304,7 @@ fetch("data/hazards.json")
         el.type = "button";
         el.className = "hz";
         el.title = h.risk;
-        el.innerHTML = `<span class="dot" style="background:${rej ? "#e5e7eb" : done ? "#fff" : sv.c};color:${rej ? "#6b7280" : done ? sv.c : "#fff"}">${done ? "✓" : rej ? "–" : "!"}</span><span class="no">${h.no}</span><span class="stem"></span><span class="foot"></span>`;
+        el.innerHTML = `<span class="dot" style="background:${rej ? "#e5e7eb" : done ? "#fff" : sv.c};color:${rej ? "#6b7280" : done ? sv.c : "#fff"}">${done ? "✓" : rej ? "–" : "!"}</span><span class="stem"></span><span class="foot"></span>`;
         el.addEventListener("click", () => (location.href = `map.html?h=${h.no}`)); // 도면 지도 + 상세
         pinsBox.appendChild(el);
         return { el, p: new THREE.Vector3(w.x, (roof ? roof.top : ground(u, v)) + 0.3, w.z) };
