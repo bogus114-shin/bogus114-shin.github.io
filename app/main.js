@@ -534,7 +534,7 @@ async function start() {
         <h2>${esc(h.risk)}</h2>
         <p class="muted">📍 ${esc(placeText(h))} · 접수 ${esc(h.createdAt)}${h.due ? ` · 예정일 ${esc(h.due)}` : ""}</p>
         <div class="steps">${steps.map((t, i) => `<span class="${i < cur ? "done" : i === cur ? "cur" : ""}">${i + 1}. ${t}</span>`).join("")}</div>
-        ${h.proposal ? `<p style="background:#fffbeb;border-radius:8px;padding:8px;font-size:13px"><b>💡 조치 계획·제안</b><br>${esc(h.proposal)}</p>` : ""}
+        ${h.proposal ? `<p style="background:#fffbeb;border-radius:8px;padding:8px;font-size:13px;white-space:pre-line"><b>💡 조치 계획·제안</b><br>${esc(h.proposal)}</p>` : ""}
         ${h.status === "done" && h.action ? `<p style="background:#f0fdf4;border-radius:8px;padding:8px;font-size:13px"><b>✅ 조치 내용</b><br>${esc(h.action)}</p>` : ""}
         ${photoBlock("📷 현황 사진", h.photos)}
         ${photoBlock("💡 개선 예시·계획", h.planPhotos)}
