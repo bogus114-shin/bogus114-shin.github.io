@@ -277,7 +277,21 @@ function train(u, v) {
   scene.add(g);
   return g;
 }
-[0.475, 0.495, 0.516, 0.536].forEach((v) => train(0.865, v));
+const parked = [0.475, 0.495, 0.516, 0.536].map((v) => train(0.865, v));
+// 유치선 열차 중 한 편성(위에서 둘째)이 유치선에서 서쪽으로 나갔다가 다시 들어옴 (왕복 한 번 약 50초)
+const shunt = { g: parked[1], v: 0.495, home: 0.865, far: 0.5, wait: 8000, run: 17000 };
+function moveShunt(now) {
+  const { wait, run } = shunt, cycle = 2 * (wait + run), t = now % cycle;
+  const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); // 천천히 출발 · 천천히 멈춤
+  let k; // 0 = 유치선(집) · 1 = 서쪽 끝
+  if (t < wait) k = 0;
+  else if (t < wait + run) k = ease((t - wait) / run);
+  else if (t < 2 * wait + run) k = 1;
+  else k = 1 - ease((t - 2 * wait - run) / run);
+  const p = uvToWorld(shunt.home + (shunt.far - shunt.home) * k, shunt.v);
+  shunt.g.position.x = p.x;
+  shunt.g.position.z = p.z;
+}
 const moving = train(0.16, 0.58);
 const cars = [];
 for (let i = 0; i < 10; i++) {
@@ -408,6 +422,7 @@ function frame(now = performance.now()) {
   }
   ctl.update();
   // 입출고 전동차 · 고속도로 차량 움직임
+  moveShunt(now);
   tu = tu > 0.62 ? 0.05 : tu + 0.00045;
   const tp = uvToWorld(tu, 0.58);
   moving.position.x = tp.x;
@@ -422,4 +437,4 @@ function frame(now = performance.now()) {
   placePins();
 }
 renderer.setAnimationLoop(frame);
-window.__photo = { cam, ctl, renderer, scene, pins: () => P, dmToUv, fly, frame }; // 화면 검사용
+window.__photo = { cam, ctl, renderer, scene, pins: () => P, dmToUv, fly, frame, shunt }; // 화면 검사용
