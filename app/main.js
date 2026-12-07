@@ -539,7 +539,7 @@ async function start() {
         ${photoBlock("📷 현황 사진", h.photos)}
         ${photoBlock("💡 개선 예시·계획", h.planPhotos)}
         ${photoBlock("✨ 개선 사진", h.afterPhotos)}
-        ${h.place?.pin ? `<button type="button" class="btn dark" id="goto">🗺️ 지도에서 이 자리 보기</button>` : `<p class="muted">아직 도면 자리를 안 찍은 건이에요.</p>`}
+        ${h.place?.pin ? `<button type="button" class="btn dark" id="goto">🗺️ 지도에서 이 자리 보기</button>` : ""}
       </div>
       <div class="card">
         <p><b>📜 처리 이력</b></p>
