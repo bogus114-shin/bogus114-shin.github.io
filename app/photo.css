@@ -37,7 +37,9 @@ button, a { font: inherit; }
 
 /* 등급 색 안내 */
 .legend { position: fixed; left: 10px; bottom: 66px; z-index: 10; display: flex; flex-wrap: wrap; gap: 4px; max-width: calc(100vw - 20px); }
-.legend span { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+.legend a { color: var(--text); text-decoration: none; cursor: pointer; }
+.legend a:active { background: #334155; }
+.legend a { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
 .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1px solid #fff; }
 
 /* 아래 · 시점 단추 */

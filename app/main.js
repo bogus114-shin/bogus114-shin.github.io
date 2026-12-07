@@ -821,5 +821,11 @@ async function start() {
   const q = new URLSearchParams(location.search);
   const qNo = Number(q.get("h"));
   if (qNo && hazards.some((h) => h.no === qNo)) pickHaz(qNo);
-  else if (q.has("list")) setSheet(true); // 실사 3D 화면의 「📋 목록」 → 휴대폰에서 목록을 바로 엶
+  else if (q.has("list")) {
+    // 실사 3D 화면의 「📋 목록」·등급 안내 → 휴대폰에서 목록을 바로 엶 (sev=등급, filter=done 이면 걸러서)
+    if (SEV[q.get("sev")]) S.sev = q.get("sev");
+    if (["all", "open", "done"].includes(q.get("filter"))) S.filter = q.get("filter");
+    setSheet(true);
+    renderPanel();
+  }
 }

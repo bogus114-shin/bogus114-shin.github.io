@@ -323,7 +323,10 @@ fetch("data/hazards.json")
         pinsBox.appendChild(el);
         return { el, p: new THREE.Vector3(w.x, (roof ? roof.top : ground(u, v)) + 0.3, w.z) };
       });
-    $("legend").innerHTML = Object.values(SEV).map((s) => `<span><i style="background:${s.c}"></i>${s.t}</span>`).join("") + `<span><i style="background:#fff"></i>조치 완료</span>`;
+    // 등급 안내를 누르면 그 등급(또는 조치 완료) 목록을 도면 화면에서 엶
+    $("legend").innerHTML =
+      Object.entries(SEV).map(([k, s]) => `<a href="map.html?list=1&sev=${k}"><i style="background:${s.c}"></i>${s.t}</a>`).join("") +
+      `<a href="map.html?list=1&filter=done"><i style="background:#fff"></i>조치 완료</a>`;
   });
 // ?debug=1 : 도면 건물 외곽선을 사진 위에 빨간 선으로 겹쳐 그림 (기준점 맞출 때 확인용)
 if (new URLSearchParams(location.search).has("debug"))
