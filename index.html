@@ -14,10 +14,13 @@
   <div id="pins" class="pins"></div>
 
   <header class="top">
-    <div class="badge">
-      <div class="pills"><span class="pill red">신분당선</span><span class="pill blue">실사 3D</span></div>
-      <h1>광교차량기지 위험지점 찾기</h1>
-      <p class="hint">핀을 누르면 개선 사항을 볼 수 있어요</p>
+    <div class="left">
+      <div class="badge">
+        <div class="pills"><span class="pill red">신분당선</span><span class="pill blue">실사 3D</span></div>
+        <h1>광교차량기지 위험지점 찾기</h1>
+        <p class="hint">핀을 누르면 개선 사항을 볼 수 있어요</p>
+      </div>
+      <button type="button" class="btn rule-open" id="rule-open">⛑️ 기본 안전보건 수칙</button>
     </div>
     <nav class="actions">
       <a class="btn" href="map.html?list=1">📋 목록</a>
@@ -35,6 +38,67 @@
   </div>
 
   <div id="loading" class="loading">실사 3D 지도를 불러오는 중…</div>
+
+  <!-- 기본 안전보건 수칙 팝업 (위 「⛑️ 기본 안전보건 수칙」 단추로 열고, ✕ · 바깥 · Esc 로 닫음) -->
+  <div class="rule-back" id="rule" hidden>
+    <div class="rule" role="dialog" aria-modal="true" aria-labelledby="rule-title">
+      <button type="button" class="rule-x" id="rule-close" aria-label="닫기">✕</button>
+      <div class="rule-brand"><b>NEOTRANS</b><span>네오트랜스</span></div>
+      <div class="rule-head">
+        <h2 id="rule-title">기본 <em>안전보건 수칙</em></h2>
+        <p>작업 전 1분, 나와 동료의 생명을 지킵니다</p>
+        <a class="tel" href="tel:031-8018-7610"><span>📞 종합관제실</span><b>031-8018-7610</b></a>
+        <a class="tel" href="tel:031-8018-7703"><span>📞 중대재해</span><b>031-8018-7703</b></a>
+        <a class="tel" href="tel:119"><span>📞 화재·응급</span><b>119</b></a>
+      </div>
+
+      <section class="sec navy">
+        <h3>01. 근로자의 4대 안전보건 의무</h3>
+        <div class="grid2">
+          <div class="item"><i>⚖️</i><div><b>법령 및 사내 규정 준수</b><span>안전보건 관리규정 및 작업안전수칙 철저 준수</span></div></div>
+          <div class="item"><i>⛑️</i><div><b>개인보호구 올바른 착용</b><span>안전모·안전화·안전대 작업 종료 시까지 착용</span></div></div>
+          <div class="item"><i>👥</i><div><b>교육 및 TBM 적극 참여</b><span>법정 안전보건교육 및 작업 전 TBM 필히 이수</span></div></div>
+          <div class="item"><i>✋</i><div><b>위험 인지 시 즉시 보고</b><span>급박한 위험 발견 시 즉시 작업 중지 및 보고</span></div></div>
+        </div>
+      </section>
+
+      <section class="sec yellow">
+        <h3>02. 현장 핵심 수칙</h3>
+        <div class="list">
+          <div class="item"><i>📋</i><div><b>작업 전 TBM 및 위험성평가</b><span>당일 위험요인 사전 파악 및 안전대책 공유</span></div></div>
+          <div class="item"><i>🛤️</i><div><b>선로·차량기지 구내 안전</b><span>사전 승인, 열차감시원 배치, 단전 여부 확인</span></div></div>
+          <div class="item"><i>🔒</i><div><b>LOTO(잠금장치·표지판) 철저</b><span>설비 정비·점검 시 전원 차단 및 잠금장치 설치</span></div></div>
+          <div class="item"><i>🪜</i><div><b>사다리 및 고소작업 안전</b><span>2인 1조 원칙, 안전대 체결, 3점 지지 준수</span></div></div>
+          <div class="item"><i>💨</i><div><b>밀폐공간 출입 주의</b><span>출입 전 산소·유해가스 측정 및 지속 환기</span></div></div>
+        </div>
+      </section>
+
+      <section class="sec red">
+        <h3>03. 비상 시 행동요령</h3>
+        <div class="grid3">
+          <div class="step"><i>⛔</i><em>1. STOP</em><b>작업 중지</b><span>이상 징후 발생 시 즉시 작업 중단</span></div>
+          <div class="step"><i>🏃</i><em>2. ESCAPE</em><b>신속 대피</b><span>안전지대로 대피 및 응급조치</span></div>
+          <div class="step"><i>📞</i><em>3. REPORT</em><b>상황 전파</b><span>종합관제실 및 관리감독자 즉시 보고</span></div>
+        </div>
+      </section>
+
+      <p class="rule-foot">📢 아차사고·위험요인은 즉시 신고하세요</p>
+      <button type="button" class="rule-done" id="rule-done">닫기</button>
+    </div>
+  </div>
+  <script>
+    // 기본 안전보건 수칙 팝업 열고 닫기
+    (() => {
+      const back = document.getElementById("rule");
+      const open = () => { back.hidden = false; back.scrollTop = 0; };
+      const close = () => { back.hidden = true; };
+      document.getElementById("rule-open").addEventListener("click", open);
+      document.getElementById("rule-close").addEventListener("click", close);
+      document.getElementById("rule-done").addEventListener("click", close);
+      back.addEventListener("click", (e) => { if (e.target === back) close(); });
+      addEventListener("keydown", (e) => { if (e.key === "Escape" && !back.hidden) close(); });
+    })();
+  </script>
 
   <script type="module" src="app/photo.js"></script>
 </body>
