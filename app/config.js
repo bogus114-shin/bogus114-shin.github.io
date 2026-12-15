@@ -8,4 +8,6 @@ export const CONFIG = {
   passwordSha256: null,
   title: "광교차량기지 3D 지도",
   subtitle: "위험지점 찾기 (Safety Map) · 시연",
+  // 상시 제안을 받는 곳(Cloudflare Worker safemap-api 주소, 끝에 / 없이). 설치 순서는 worker/설치 안내.md
+  suggestApi: "https://safemap-api.donghuisin69.workers.dev",
 };

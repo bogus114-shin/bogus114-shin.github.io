@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>위험지점 찾기 상시 제안 · 광교차량기지</title>
+  <link rel="stylesheet" href="app/suggest.css" />
+</head>
+<body>
+  <!-- 위험지점 찾기 상시 제안: 근로자가 사진·위치·내용을 보내면 safemap-api(Cloudflare)에 쌓이고, 중대재해팀이 admin.html 에서 확인 -->
+  <header class="bar">
+    <a class="back" href="./">← 3D 지도</a>
+    <span class="bar-t">상시 제안</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="kick">광교차량기지 위험지점 찾기</p>
+      <h1>📸 위험지점 찾기 <em>상시 제안</em></h1>
+      <p>일하다 위험하다고 느낀 곳을 사진과 함께 알려 주세요.<br>중대재해팀이 확인해 개선하고, 3D 지도에 결과를 올립니다.</p>
+    </section>
+
+    <form id="form" class="form" novalidate>
+      <!-- 1. 사진 -->
+      <section class="card">
+        <h2><b>1</b> 사진 <small>(최대 4장 · 없어도 돼요)</small></h2>
+        <div class="pick">
+          <label class="pick-btn main">📷 사진 찍기<input id="cam" type="file" accept="image/*" capture="environment" hidden /></label>
+          <label class="pick-btn">🖼️ 앨범에서 고르기<input id="album" type="file" accept="image/*" multiple hidden /></label>
+        </div>
+        <div id="thumbs" class="thumbs"></div>
+        <p class="warn">⚠ 사람 얼굴·이름표·차량 번호가 찍히지 않게 해 주세요.</p>
+      </section>
+
+      <!-- 2. 위치 -->
+      <section class="card">
+        <h2><b>2</b> 위치</h2>
+        <div class="row2">
+          <label>건물
+            <select id="b"><option value="">고르세요</option></select>
+          </label>
+          <label>층
+            <select id="f" disabled><option value="">—</option></select>
+          </label>
+        </div>
+        <label>자세한 위치 <small>(예: 검수고 3번선 계단 옆)</small>
+          <input id="place" type="text" maxlength="120" placeholder="어디인지 짧게 적어 주세요" />
+        </label>
+      </section>
+
+      <!-- 3. 내용 -->
+      <section class="card">
+        <h2><b>3</b> 내용</h2>
+        <label>무엇이 위험한가요? <span class="req">필수</span>
+          <textarea id="risk" rows="4" maxlength="1000" placeholder="예: 계단 끝 미끄럼 방지판이 떨어져 비 오는 날 미끄러짐"></textarea>
+        </label>
+        <label>이렇게 고치면 좋겠어요 <small>(선택)</small>
+          <textarea id="proposal" rows="3" maxlength="1000" placeholder="예: 미끄럼 방지판 교체, 계단 끝 노란 표시"></textarea>
+        </label>
+        <label>소속 팀 <small>(선택 · 이름은 받지 않아요)</small>
+          <select id="team">
+            <option value="">선택 안 함</option>
+            <option>차량팀</option><option>운영팀</option><option>신호팀</option><option>전기팀</option><option>시설팀</option>
+            <option>기지관리팀</option><option>안전팀</option><option>미화팀</option><option>중대재해팀</option><option>협력업체</option><option>기타</option>
+          </select>
+        </label>
+        <!-- 자동 등록 프로그램 거르기용(사람에겐 안 보임) -->
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+      </section>
+
+      <p id="err" class="err" hidden></p>
+      <button id="send" type="submit" class="send">제안 보내기</button>
+      <p class="note">보낸 내용은 중대재해팀만 봅니다. 확인 후 개선 결과를 3D 지도에 올려요.</p>
+    </form>
+
+    <!-- 보낸 뒤 -->
+    <section id="done" class="card done" hidden>
+      <div class="ok">✅</div>
+      <h2>제안이 접수되었어요</h2>
+      <p>접수번호 <b id="done-id"></b></p>
+      <p class="sub">소중한 제안 고맙습니다. 중대재해팀이 확인 후 개선하겠습니다.</p>
+      <div class="done-btns">
+        <button type="button" id="again" class="pick-btn">✏️ 하나 더 제안하기</button>
+        <a class="pick-btn main" href="./">🗺️ 3D 지도로</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app/suggest.js"></script>
+</body>
+</html>

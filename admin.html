@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>상시 제안 접수 목록 · 관리</title>
+  <link rel="stylesheet" href="app/suggest.css" />
+</head>
+<body>
+  <!-- 중대재해팀용: 상시 제안 접수 목록. 비밀번호는 Cloudflare safemap-api 의 ADMIN_KEY(저장소에는 안 둠) -->
+  <header class="bar">
+    <a class="back" href="./">← 3D 지도</a>
+    <span class="bar-t">상시 제안 · 접수 목록</span>
+    <span class="grow"></span>
+    <button type="button" id="logout" class="back" hidden>나가기</button>
+  </header>
+
+  <main class="wrap admin">
+    <form id="login" class="card login">
+      <h2>🔒 관리 비밀번호</h2>
+      <label>비밀번호<input id="key" type="password" autocomplete="current-password" /></label>
+      <p id="login-err" class="err" hidden></p>
+      <button type="submit" class="send">들어가기</button>
+    </form>
+
+    <section id="board" hidden>
+      <div class="tools" id="tabs"></div>
+      <div class="tools"><span id="count"></span><span class="grow"></span><button type="button" id="reload" class="small-btn">↻ 새로고침</button></div>
+      <div id="items" class="items"></div>
+    </section>
+
+    <section id="detail" class="card detail" hidden></section>
+  </main>
+
+  <script type="module" src="app/admin.js"></script>
+</body>
+</html>

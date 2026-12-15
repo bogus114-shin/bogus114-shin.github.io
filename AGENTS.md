@@ -4,7 +4,7 @@
 
 ## 꼭 지킬 것
 1. **한국어로.** 화면 글자, 코드 주석, 커밋 메시지를 모두 한국어로 씁니다.
-2. **빌드 없는 정적 사이트.** `index.html`(실사 3D 첫 화면) · `map.html`(도면 지도 + 상세) + `app/*.js`(ES 모듈) + `data/*.json` 이 전부입니다. npm·번들러·프레임워크를 들이지 말고, 패키지 설치 파일(package.json 등)도 만들지 않습니다.
+2. **빌드 없는 정적 사이트.** `index.html`(실사 3D 첫 화면) · `map.html`(도면 지도 + 상세) · `suggest.html`(상시 제안) · `admin.html`(제안 관리) + `app/*.js`(ES 모듈) + `data/*.json` 이 전부입니다. 제안을 받는 작은 서버 코드 `worker/safemap-api.js` 만 따로 Cloudflare 에 붙여 넣습니다(zip 에는 안 넣음). npm·번들러·프레임워크를 들이지 말고, 패키지 설치 파일(package.json 등)도 만들지 않습니다.
 3. **외부 주소를 쓰지 않음.** CDN 스크립트·웹 글꼴·외부 이미지를 넣지 않습니다. three.js 는 `app/vendor/` 에 있는 것(0.160)을 `import * as THREE from "three"` 로 씁니다.
 4. **PC 화면 기준, 휴대폰은 간단히.** 가로 820px 이하에서는 처음엔 지도만 화면 가득, 핀을 누르면 위 지도 · 아래 상세창(`app/style.css` 맨 아래 「휴대폰 화면」, `app/main.js` `setSheet()`). 휴대폰에서도 핀을 누르면 상세가 보이는지 확인합니다.
 5. **도면 자료는 사내용.** `data/` 의 도면 좌표를 외부 서비스에 올리거나, 공개 저장소로 바꾸지 않습니다.
@@ -31,6 +31,8 @@
 | 카메라 움직임(전체 보기 등) | `app/main.js` | `flyTo()`, `viewAll()` |
 | **위험지점 내용 고치기·추가** | `data/hazards.json` | 아래 「위험지점 한 건의 모양」 |
 | 위험지점 사진 | `data/photos/` + `data/hazards.json` 의 `photos`·`planPhotos`·`afterPhotos` | 사진은 가로 1600px 이하 JPG 로 줄여서 넣기 |
+| **위험지점 찾기 상시 제안**(근로자가 사진·글 보내기) | `suggest.html` · `app/suggest.js` · `app/suggest.css` / 첫 화면 단추는 `index.html` `.suggest-open` | 보낸 제안은 Cloudflare Worker `safemap-api`(`worker/safemap-api.js`, KV 저장소)가 받음. 받는 주소는 `app/config.js` `suggestApi`. 설치·고친 뒤 반영 순서는 `worker/설치 안내.md` |
+| 상시 제안 접수 목록(중대재해팀) | `admin.html` · `app/admin.js` | 비밀번호는 Cloudflare 의 Secret `ADMIN_KEY` — 저장소에 쓰지 않음. 제안은 확인 후 `data/hazards.json` 에 옮겨야 지도에 나옴 |
 
 `app/main.js` 의 큰 구역: 「── 1) 비밀번호 ──」 → 「── 2) 지도 ──」(`start()` 안에 장면·건물·전차선·층 평면, 그 뒤 상태 · 이름표 · 누르기 · 위험지점 고르기 · 상세창 · 위 단추 · 크기·그리기).
 
