@@ -532,13 +532,13 @@ async function start() {
       <div class="card">
         <div class="badges"><span class="badge" style="background:${sv.bg};color:${sv.c}">${sv.t}</span><span class="badge">${ST[h.status] || h.status}</span>${h.source === "joint" ? `<span class="badge">합동점검 발굴</span>` : ""}${(h.depts || []).map((d) => `<span class="badge">👷 ${esc(d)}</span>`).join("")}</div>
         <h2>${esc(h.risk)}</h2>
-        <p class="muted">📍 ${esc(placeText(h))} · 접수 ${esc(h.createdAt)}${h.due ? ` · 예정일 ${esc(h.due)}` : ""}</p>
+        <p class="muted">📍 ${esc(placeText(h))} · 접수 ${esc(h.createdAt)}${h.status === "done" && h.doneAt ? ` · 조치완료일 ${esc(h.doneAt)}` : h.due ? ` · 예정일 ${esc(h.due)}` : ""}</p>
         <div class="steps">${steps.map((t, i) => `<span class="${i < cur ? "done" : i === cur ? "cur" : ""}">${i + 1}. ${t}</span>`).join("")}</div>
         ${h.proposal ? `<p style="background:#fffbeb;border-radius:8px;padding:8px;font-size:13px;white-space:pre-line"><b>💡 조치 계획·제안</b><br>${esc(h.proposal)}</p>` : ""}
         ${h.status === "done" && h.action ? `<p style="background:#f0fdf4;border-radius:8px;padding:8px;font-size:13px"><b>✅ 조치 내용</b><br>${esc(h.action)}</p>` : ""}
         ${photoBlock("📷 현황 사진", h.photos)}
         ${photoBlock("💡 개선 예시·계획", h.planPhotos)}
-        ${photoBlock("✨ 개선 사진", h.afterPhotos)}
+        ${photoBlock("✅ 조치 완료 사진", h.afterPhotos)}
         ${h.place?.pin ? `<button type="button" class="btn dark" id="goto">🗺️ 지도에서 이 자리 보기</button>` : ""}
       </div>
       <div class="card">
@@ -546,7 +546,7 @@ async function start() {
         <div class="history">
           <div><div class="when">${esc(h.createdAt)}</div><b>📝 접수</b> ${h.source === "joint" ? "합동점검 추가 발굴" : "근로자 의견 (위험지점 찾기 Board)"}</div>
           ${h.history
-            .map((e) => `<div><div class="when">${esc(e.at)}</div><b>${evLabel(e)}</b> ${esc([e.team, e.person].filter(Boolean).join(" · "))}${e.due ? ` · 예정일 ${esc(e.due)}` : ""}${e.note ? `<div>${esc(e.note.replace(/^📌 배정: /, "→ "))}</div>` : ""}</div>`)
+            .map((e) => `<div><div class="when">${esc(e.at)}</div><b>${evLabel(e)}</b> ${esc([e.team, e.person].filter(Boolean).join(" · "))}${e.doneAt ? ` · 조치완료일 ${esc(e.doneAt)}` : e.due ? ` · 예정일 ${esc(e.due)}` : ""}${e.note ? `<div>${esc(e.note.replace(/^📌 배정: /, "→ "))}</div>` : ""}</div>`)
             .join("")}
         </div>
       </div>`;
